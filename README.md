@@ -116,7 +116,9 @@ See the companion repository, [project-guuji-components](https://github.com/betw
 
 ## Changelog
 
-### 1.0.0
+### 1.0.1
+
+- fixed pathing for updates
 
 * Initial release.
 
