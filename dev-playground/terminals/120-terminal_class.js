@@ -3143,9 +3143,9 @@ addRow([["util:attachmode", "xsh attach: " + (XshAttachCfg.inline ? "Inline" : "
         try {
             let prefix = stripSlash(F2kEnv.get("PREFIX"));
             fsoMkdirP(fso, prefix + "\\etc"); fsoMkdirP(fso, prefix + "\\var");
-            let pf = this.serverPidFile(kind), sf = prefix + "\\lib\\yemk\\" + (kind === "ftpd" ? "ftpd.ps1" : "serve.ps1");
+            let pf = this.serverPidFile(kind), sf = LibPin.dir() + "\\" + (kind === "ftpd" ? "ftpd.ps1" : "serve.ps1");
             try { if (fso.FileExists(pf)) fso.DeleteFile(pf, true); } catch (e) { ErrLog.note("Terminal._launchServer:21463", e); }
-            if (!fso.FileExists(sf) || !fso.FileExists(prefix + "\\lib\\yemk\\common.ps1")) throw new Error("module files missing in " + prefix + "\\lib\\yemk");
+            if (!fso.FileExists(sf) || !fso.FileExists(LibPin.dir() + "\\common.ps1")) throw new Error("module files missing in " + LibPin.dir());
             let rootArg = /\\$/.test(root) ? root + "." : root;
             let dq = s => '"' + s + '"';
             let bindArg = bind === "lan" ? "lan" : bind;
