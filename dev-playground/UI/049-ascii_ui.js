@@ -1,0 +1,35 @@
+const AsciiUI = {
+    styleLabel() { return { sakura: "Sakura", modern: "Modern", modern_small: "Small", both: "Both", custom: "Custom" }[AsciiCfg.style] || "Sakura"; },
+    animLabel() { return { none: "Off", wave: "Wave", pulse: "Pulse", shimmer: "Shimmer", rainbow: "Rainbow" }[AsciiCfg.anim] || "Off"; },
+    layoutLabel() { return AsciiCfg.layout === "stacked" ? "Stacked" : "Side"; },
+    cycleStyle() { let order = ["sakura", "modern", "modern_small", "both"], i = order.indexOf(AsciiCfg.style); AsciiCfg.set(order[(i + 1) % order.length]); this.apply(); },
+    cycleAnim() { let i = ASCII_ANIMS.indexOf(AsciiCfg.anim); AsciiCfg.setAnim(ASCII_ANIMS[(i + 1) % ASCII_ANIMS.length], AsciiCfg.speed); this.apply(); },
+    toggleLayout() { AsciiCfg.layout = AsciiCfg.layout === "stacked" ? "side" : "stacked"; AsciiCfg.save(); this.apply(); },
+    reset() { AsciiCfg.reset(); this.loadExtra({}); AsciiCfg.save(); this.apply(); },
+    extra() { return { level: AsciiCfg.level, opacity: AsciiCfg.opacity, indent: AsciiCfg.indent, gap: AsciiCfg.gap, info: AsciiCfg.info, gradOn: AsciiCfg.gradOn, gradTop: AsciiCfg.gradTop, gradBot: AsciiCfg.gradBot }; },
+loadExtra(s) { s = s || {}; let rgbOk = c => Array.isArray(c) && c.length === 3; AsciiCfg.level = ["basic", "advanced", "full"].indexOf(s.level) >= 0 ? s.level : "basic"; AsciiCfg.opacity = typeof s.opacity === "number" ? Math.max(0.2, Math.min(1, s.opacity)) : 1; AsciiCfg.indent = typeof s.indent === "number" ? Math.max(0, Math.min(12, Math.round(s.indent))) : 0; AsciiCfg.gap = typeof s.gap === "number" ? Math.max(0, Math.min(16, Math.round(s.gap))) : 4; AsciiCfg.info = s.info !== false; AsciiCfg.gradOn = s.gradOn === true; AsciiCfg.gradTop = rgbOk(s.gradTop) ? s.gradTop.slice() : [255, 214, 232]; AsciiCfg.gradBot = rgbOk(s.gradBot) ? s.gradBot.slice() : [225, 90, 150]; },
+alpha(col) { return AsciiCfg.opacity < 1 ? withAlpha(col, Math.round(255 * AsciiCfg.opacity)) : col; },
+levelLabel() { return { basic: "Basic", advanced: "Advanced", full: "Full" }[AsciiCfg.level] || "Basic"; },
+artLines() {
+    let st = AsciiCfg.style, out = st === "custom" ? AsciiCfg.customLines() : st === "modern" ? MODERN_LINES.slice() : st === "modern_small" ? MODERN_SMALL_LINES.slice() : st === "both" ? MODERN_LINES.concat([""], SAKURA_ART) : SAKURA_ART.slice();
+    return out && out.length ? asciiClean(out.slice()) : null;
+},
+cycleVal(key, vals) { let i = vals.indexOf(AsciiCfg[key]); AsciiCfg[key] = vals[(i + 1) % vals.length]; AsciiCfg.save(); this.apply(); },
+toggleInfo() { AsciiCfg.info = !AsciiCfg.info; AsciiCfg.save(); this.apply(); },
+toggleGrad() { AsciiCfg.gradOn = !AsciiCfg.gradOn; AsciiCfg.save(); this.apply(); },
+pickGrad(which) { let key = "grad" + which, c = AsciiCfg[key]; try { mainApp.colourWheel.show(RGB(c[0], c[1], c[2]), "ASCII gradient " + which.toLowerCase(), rgb => { AsciiCfg[key] = rgb.slice(); AsciiCfg.gradOn = true; AsciiCfg.save(); this.apply(); Paint.all(); }); } catch (e) { ErrLog.note("AsciiUI.pickGrad:3734", e); } },
+resetGrad() { AsciiCfg.gradOn = false; AsciiCfg.gradTop = [255, 214, 232]; AsciiCfg.gradBot = [225, 90, 150]; AsciiCfg.save(); this.apply(); },
+    solid(col) { let k = AsciiCfg.colour; return k === "accent" ? COL_TERM_PINK : k === "gold" ? COL_TERM_GOLD : k === "text" ? COL_TERM_TEXT : col; },
+colourLabel() { return { gradient: "Gradient", accent: "Accent", gold: "Gold", text: "Text" }[AsciiCfg.colour] || "Gradient"; },
+cycleColour() { let order = ["gradient", "accent", "gold", "text"], i = order.indexOf(AsciiCfg.colour); AsciiCfg.colour = order[(i + 1) % order.length]; AsciiCfg.save(); this.apply(); },
+snapshot() { return Object.assign({ style: AsciiCfg.style, customPath: AsciiCfg.customPath, anim: AsciiCfg.anim, speed: AsciiCfg.speed, layout: AsciiCfg.layout, colour: AsciiCfg.colour }, this.extra()); },
+profiles() { try { return JSON.parse(window.GetProperty("Ascii.Profiles", "{}")) || {}; } catch (e) { ErrLog.note("AsciiUI.profiles:3740", e); return {}; } },
+putProfiles(p) { try { window.SetProperty("Ascii.Profiles", JSON.stringify(p)); } catch (e) { ErrLog.note("AsciiUI.putProfiles:3741", e); } },
+matchName() { let ps = this.profiles(), cur = JSON.stringify(this.snapshot()); for (let k in ps) if (JSON.stringify(ps[k]) === cur) return k; return ""; },
+profileLabel() { let m = this.matchName(); return m || (Object.keys(this.profiles()).length ? "unsaved" : "none"); },
+nextProfile() { let ps = Object.keys(this.profiles()); if (!ps.length) return; let i = ps.indexOf(this.matchName()); this.loadProfile(ps[(i + 1) % ps.length]); },
+loadProfile(name) { let p = this.profiles()[name]; if (!p) return; AsciiCfg.style = ASCII_STYLES.indexOf(p.style) >= 0 ? p.style : "sakura"; AsciiCfg.customPath = typeof p.customPath === "string" ? p.customPath : ""; AsciiCfg.setAnim(p.anim, p.speed, true); AsciiCfg.layout = p.layout === "stacked" ? "stacked" : "side"; AsciiCfg.colour = ["gradient", "accent", "gold", "text"].indexOf(p.colour) >= 0 ? p.colour : "gradient"; this.loadExtra(p); AsciiCfg.save(); this.apply(); },
+saveProfile() { let name = ""; try { name = String(utils.InputBox(window.ID, "Name this ASCII profile:", "ASCII profile", this.styleLabel() + " " + this.animLabel(), true) || "").trim(); } catch (e) { ErrLog.note("AsciiUI.saveProfile:3746", e); } if (!name) return; let ps = this.profiles(); ps[name] = this.snapshot(); this.putProfiles(ps); },
+deleteProfile() { let name = this.matchName(); if (!name) return; let ps = this.profiles(); delete ps[name]; this.putProfiles(ps); },
+    apply() { try { if (!xshOnly() && !AppState.terminalLogs.some(e => e && e.prompt === true) && !AppState.terminalLogs.some(e => e && e.noNeo)) AppState.terminalLogs = buildTerminalWelcome(); } catch (e) { ErrLog.note("AsciiUI.apply:3748", e); } }
+};
