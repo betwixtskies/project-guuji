@@ -1,0 +1,13 @@
+{
+  "format": "guuji-manifest",
+  "version": 1,
+  "release": "1.0.1",
+  "notes": "Short release note",
+  "files": [
+    {
+      "path": "one-paste.js",
+      "url": "https://raw.githubusercontent.com/betwixtskies/project-guuji/main/one-paste.js",
+      "sha256": "leleleleleleleleleelelelellelelellelelele"
+    }
+  ]
+}
