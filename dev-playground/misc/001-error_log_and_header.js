@@ -1,5 +1,5 @@
 // ===================================================================================================
-// Project Guuji Release 1.0.0
+// Project Guuji Release 1.0.1
 // Target: JSplitter 4.4.4 (x32/x64, GDI+ or Direct2D) and Spider Monkey Panel v1.6.1 (x32, GDI+)
 // Resolution: Responsive (Target 1366x768 and 1920x1080)
 //
