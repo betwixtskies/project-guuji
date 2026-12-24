@@ -1,0 +1,133 @@
+# Module list. Do not edit: it is rewritten by the tools.
+001  misc/001-error_log_and_header.js  37 lines  const ErrLog = {
+002  UI/002-render_mode.js  27 lines  const R = (function () {
+003  UI/003-fonts_and_text_size.js  142 lines  const FONT_SPEC = {
+004  terminals/004-terminal_zoom.js  56 lines  const TermZoom = {
+005  terminals/005-terminal_fonts.js  23 lines  const SYS_MONO = "System Monospace";
+006  terminals/006-terminal_style.js  131 lines  const TermStyle = {
+007  UI/007-font_cache.js  17 lines  const _fontCache = {};
+008  UI/008-tab_colours.js  41 lines  const TAB_PRESETS = [["Sakura", [255, 120, 170]], ["Torii", [225, 55, 
+009  UI/009-colour_palette.js  50 lines  const FONTS = {};
+010  terminals/010-ansi_colours.js  82 lines  const ANSI_RGB = [null,
+011  UI/011-themes_and_custom_colours.js  131 lines  const THEMES_BASE = JSON.parse(JSON.stringify(THEMES));
+012  misc/012-cache_sizes.js  23 lines  const MB = 1024 * 1024;
+013  UI/013-sakura_art.js  29 lines  const SAKURA_ART = [
+014  terminals/014-helper_shells.js  45 lines  const HELPER_SHELLS = ["cmd", "powershell", "gb"];
+015  terminals/015-helper_config.js  193 lines  const HelperCfg = {
+016  terminals/016-pane_layout.js  52 lines  const PANE_GAP = 6, PANE_MIN_RATIO = 0.15, PANE_MAX_RATIO = 0.85, PANE
+017  terminals/017-term_sessions.js  269 lines  const TermSessions = {
+018  misc/018-app_state.js  51 lines  let AppState = {
+019  UI/019-art_size.js  17 lines  const AUTO_BUCKETS = [64, 96, 128, 160, 192, 256, 320];
+020  UI/020-paint.js  51 lines  const Paint = {
+021  misc/021-game_mode.js  77 lines  const GAME_EXES = ["GenshinImpact.exe", "YuanShen.exe"];
+022  misc/022-text_helpers.js  41 lines  function pointInRect(x, y, rx, ry, rw, rh) { return x >= rx && x <= rx
+023  integrations/023-playlist_protection_and_queue.js  235 lines  const PROTECTED_PLAYLIST_NAME  = "Library Viewer Selection";
+024  UI/024-draw_helpers.js  66 lines  const DT_CENTRE_ELLIPSIS = 0x8000 | 0x800 | 0x20 | 0x4 | 0x1;
+025  terminals/025-command_history.js  12 lines  function loadCmdHistory() {
+026  UI/026-text_measure.js  26 lines  function fitH(key, base, pad) {
+027  UI/027-marquee_and_text_anim.js  78 lines  const MARQUEE_GAP = 48, MARQUEE_SPEED = 0.033, MARQUEE_PAUSE = 0;
+028  UI/028-labels_and_icons.js  71 lines  function drawLabel(gr, text, font, color, x, y, w, h, o) {
+029  integrations/029-dsp_menus.js  54 lines  const DspMap = {
+030  misc/030-art_file_helpers.js  76 lines  const ART1_MODES = ["fit", "fill", "stretch", "center", "tile"];
+031  UI/031-art_slots.js  384 lines  function createArtSlot(cfg) {
+032  UI/032-icons.js  10 lines  const ICONS = {
+033  integrations/033-playback_order.js  29 lines  function nextPlaybackOrder(order) {
+034  integrations/034-clipboard.js  39 lines  function clipboardSetPS(text) {
+035  integrations/035-system_info.js  147 lines  let _sysInfoCache = null;
+036  UI/036-ascii_art_data.js  125 lines  const ASCII_STYLES = ["sakura", "modern", "modern_small", "both", "cus
+037  misc/037-file_readers.js  47 lines  function readBinaryBytes(path) {
+038  integrations/038-paths_and_env.js  137 lines  const F2K_ENV_PROP = "F2k.Env";
+039  integrations/039-admin_and_permissions.js  255 lines  let _wiped = false;
+040  terminals/040-shell_command_filter.js  6 lines  const FS_DIRECT = ["cat", "mkdir", "rmdir", "rm", "cp", "mv", "touch",
+041  misc/041-base64.js  28 lines  const B64_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxy
+042  integrations/042-powershell_helpers.js  46 lines  function pickLanIp(text) {
+043  misc/043-small_helpers.js  31 lines  function pathVarSafe(p) { return !/[\x00-\x1f"%]/.test(String(p)); }
+044  integrations/044-playlist_files_backup_restore.js  192 lines  function parseLimit(s) {
+045  integrations/045-radio.js  28 lines  const Radio = {
+046  terminals/046-session_keep.js  56 lines  const SessionKeep = {
+047  terminals/047-pane_keep.js  75 lines  const PaneKeep = {
+048  integrations/048-bashrc.js  43 lines  const BashrcMgr = {
+049  UI/049-ascii_ui.js  35 lines  const AsciiUI = {
+050  misc/050-logging.js  49 lines  const LogCfg = {
+051  integrations/051-tls_cert.js  30 lines  const TLS_RESET_PS = "Get-ChildItem 'Cert:\\CurrentUser\\My' | Where-O
+052  integrations/052-foobar_menu_paths.js  10 lines  const RG_MENU_PATHS = {
+053  UI/053-ascii_animation.js  69 lines  const ASCII_ANIMS = ["none", "wave", "pulse", "shimmer", "rainbow"];
+054  misc/054-profiles_and_settings.js  111 lines  const Profiles = {
+055  integrations/055-hardware_info.js  243 lines  let _hwCache = null;
+056  terminals/056-neofetch_info.js  68 lines  function fmtInt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,
+057  terminals/057-neofetch_layout.js  109 lines  const RenderMode = { // ouu shii
+058  terminals/058-neo_live.js  39 lines  const NEO_LIVE_KEYS = ["Theme", "Playlists", "Active Playlist", "Songs
+059  terminals/059-welcome_screen.js  75 lines  const ClearCfg = {
+060  terminals/060-terminal_open_close.js  38 lines  let terminalTimer = null;
+061  UI/061-art_cache.js  76 lines  function makeThumb(image) {
+062  misc/062-memory_settings.js  59 lines  const MEM_LEVELS = {
+063  integrations/063-art_disk_and_scrape.js  122 lines  const ArtDisk = {
+064  misc/064-editor_and_preload.js  96 lines  const Editor = {
+065  integrations/065-art_fetch_queue.js  82 lines  const ART_MAX_INFLIGHT = 12;
+066  UI/066-background_art.js  186 lines  const BgArt = {
+067  UI/067-ui_core.js  39 lines  const UI = {
+068  UI/068-rounded_images.js  26 lines  function drawRoundedImage(gr, img, x, y, w, h, r, alpha, sx, sy) {
+069  UI/069-popup_manager.js  177 lines  const PopupMgr = {
+070  UI/070-drag_snap.js  53 lines  const DragSnap = {
+071  UI/071-popup_glass.js  60 lines  const PopupGlass = {
+072  UI/072-art3_panel.js  80 lines  function drawArtFill(gr, art, x, y, w, h) {
+073  UI/073-slider.js  48 lines  class Slider {
+074  UI/074-scroll_settings.js  91 lines  const SCROLL_MODES = ["phone", "precision", "free", "classic"];
+075  UI/075-scrollbars.js  270 lines  class Scrollbar {
+076  integrations/076-search_query.js  50 lines  const SEARCH_FIELDS = { artist: "artist", ar: "artist", albumartist: "
+077  integrations/077-lrc_parse_and_console_hook.js  109 lines  function lrcParse(text) {
+078  UI/078-lyrics_panel.js  301 lines  const LYRIC_ANIM_MS = 450;
+079  integrations/079-file_modes.js  37 lines  const EXEC_EXTS = ["exe", "bat", "cmd", "com", "ps1", "sh", "msi"];
+080  integrations/080-yemk_api.js  89 lines  const YemkApi = {
+081  UI/081-bottom_strip_and_panel_defs.js  25 lines  const BOTTOM_MODES = ["info", "lyrics", "spectrum", "none"];
+082  UI/082-layout_manager.js  746 lines  const LAYOUT_PRESETS = [["classic", "Classic"], ["focus", "Focus"], ["
+083  UI/083-dsp_section.js  116 lines  const DSP_FX_DEFAULTS = [
+084  UI/084-shortcut_panel.js  134 lines  function now2() { return Date.now(); }
+085  UI/085-details_panel.js  234 lines  const DETAIL_INFO_LABELS = {
+086  UI/086-panel_math.js  80 lines  function solveColumn(items, avail) {
+087  UI/087-spectrum_feeder.js  123 lines  const SPECTRUM_CFG_KEYS = {
+088  UI/088-spectrum_panel.js  190 lines  class SpectrumPanel {
+089  UI/089-art2_panel.js  47 lines  class Art2Panel {
+090  UI/090-bio.js  59 lines  const Bio = {
+091  UI/091-bio_panel.js  58 lines  class BioPanel {
+092  UI/092-layout_popup.js  356 lines  class LayoutPopup {
+093  UI/093-game_mode_popup.js  152 lines  class GameModePopup {
+094  UI/094-left_panel.js  654 lines  class LeftPanel {
+095  UI/095-list_selection.js  15 lines  function sbSel(sb) {
+096  integrations/096-tag_index.js  50 lines  const TAG_FIELDS = [
+097  UI/097-suggest_and_search.js  211 lines  const Suggest = {
+098  UI/098-list_columns.js  54 lines  const COL_CATALOG = [
+099  UI/099-album_view_and_song_rows.js  31 lines  const AlbumView = {
+100  UI/100-centre_panel.js  1086 lines  class CentrePanel {
+101  UI/101-right_panel.js  247 lines  class RightPanel {
+102  UI/102-customisation_engine.js  72 lines  class CustomisationEngine {
+103  misc/103-text_utils.js  54 lines  function unixArgs(tokens, valueOpts) {
+104  integrations/104-windows_env_and_scope.js  65 lines  function winEnv(name) {
+105  integrations/105-host_defs.js  38 lines  const HOST_DEFS = [
+106  integrations/106-network_and_interfaces.js  141 lines  let _outUpnpCache = null;
+107  terminals/107-help_text.js  643 lines  const HELP_SECTIONS = [
+108  terminals/108-shell_commands.js  4696 lines  const Shell = { // you've met me at the very UI point of my life, now 
+109  terminals/109-run_cmd_capture.js  42 lines  function runCmdCaptureAsync(cmd, callback, timeoutMs) {
+110  integrations/110-audio_skin_props.js  91 lines  const AUDIO_EXTS = ["mp3","flac","ogg","opus","m4a","aac","wav","wma",
+111  terminals/111-xsh_attach_and_hosts.js  16 lines  const XshAttachCfg = {
+112  integrations/112-libpin.js  41 lines  const LIB_YEMK_FILES = ["common.ps1", "serve.ps1", "ftpd.ps1", "honeyp
+113  integrations/113-bridge_and_ssh.js  677 lines  const ApiPkg = {
+114  terminals/114-ansi_wrap_and_alias.js  29 lines  function ansiWrap(a) {
+115  terminals/115-tab_completion.js  76 lines  const TAB_CMDS = ["albumview", "aa", "annihilate", "alias", "albumres"
+116  integrations/116-tunnel.js  31 lines  const Tunnel = {
+117  integrations/117-package_manager.js  366 lines  const PKG_TYPES = ["theme", "ascii", "script", "ps1", "exe"];
+118  integrations/118-guuji_update.js  117 lines  const GUUJI_VERSION = "1.0.0";
+119  terminals/119-terminal_cells.js  26 lines  function cellCount(s) {
+120  terminals/120-terminal_class.js  10648 lines  class Terminal {
+121  UI/121-colour_wheel_popup.js  209 lines  class ColourWheelPopup {
+122  UI/122-toggles_and_sliders.js  24 lines  function drawRoundedToggle(gr, x, y, w, h, on, c) {
+123  UI/123-colour_sub_popup.js  263 lines  class ColourSubPopup {
+124  UI/124-hotkey_sub_popup.js  189 lines  class HotkeySubPopup {
+125  UI/125-profile_popup.js  550 lines  class ProfilePopup {
+126  misc/126-hotkeys.js  110 lines  const HK_KEYS = { enter: 13, space: 32, tab: 9, esc: 27, up: 38, down:
+127  integrations/127-radio_net.js  179 lines  const RadioNet = {
+128  UI/128-radio_panel.js  227 lines  class RadioPanel {
+129  UI/129-app_object.js  354 lines  class App {
+130  integrations/130-favourites_and_queue.js  105 lines  function loadDefaultArt() {
+131  misc/131-main_app_object.js  59 lines  let mainApp = new App();
+132  integrations/132-foobar_callbacks.js  156 lines  function on_paint(gr) {
