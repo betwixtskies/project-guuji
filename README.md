@@ -46,7 +46,7 @@ Wine is not supported. The layout is responsive for JSplitter x64, tested at 136
 > This script does not have full Bash implementation. It is best to use `xsh` if one wishes to use this for development (even then, it's experimental; some pastes might be broken).
 
 > [!CAUTION]
-> File servers provided are NOT well-hardened outside local use. If one wishes to share music files safely; please use FileZilla.
+> File servers provided are NOT well-hardened outside local use. If one wishes to share music files safely; please use FileZilla Server.
 
 ## Features
 
