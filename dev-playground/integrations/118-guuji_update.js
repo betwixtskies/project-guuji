@@ -1,6 +1,6 @@
 
-const GUUJI_VERSION = "1.0.0";
-const GUUJI_DEFAULT_MANIFEST = "https://raw.githubusercontent.com/betwixtskies/project-guuji/main/guuji.json";
+const GUUJI_VERSION = "1.0.1";
+const GUUJI_DEFAULT_MANIFEST = "https://raw.githubusercontent.com/betwixtskies/project-guuji/main/index.json";
 const GUUJI_HOSTS = ["raw.githubusercontent.com", "github.com", "cdn.jsdelivr.net"];
 
 const Guuji = {
@@ -101,16 +101,25 @@ const Guuji = {
         } catch (e) { ErrLog.note("Guuji.readStaged", e); return null; }
     },
     apply(st) {
-        let fso = art1Fso(), target = this.get().target;
+        let fso = art1Fso(), target = (this.get().target || "").replace(/\//g, "\\");
         if (!target || !fso.FileExists(target)) return { err: "install file not found: " + target };
-        let cut = target.lastIndexOf("\\"), dir = target.substring(0, cut), base = target.substring(cut + 1);
+        let cut = target.lastIndexOf("\\");
+        if (cut < 0) return { err: "invalid install path: " + target };
+        let dir = target.substring(0, cut), base = target.substring(cut + 1);
         if (st.files.map(f => f.path).indexOf(base) < 0) return { err: "the update has no " + base + " file" };
         for (let i = 0; i < st.files.length; i++) {
-            if (!fso.FileExists(this.stageDir() + "\\" + st.files[i].path)) return { err: "staged file missing: " + st.files[i].path };
+            let rel = st.files[i].path.replace(/\//g, "\\");
+            if (!fso.FileExists(this.stageDir() + "\\" + rel)) return { err: "staged file missing: " + st.files[i].path };
         }
         try {
             fso.CopyFile(target, target + ".bak", true);
-            st.files.forEach(f => fso.CopyFile(this.stageDir() + "\\" + f.path, dir + "\\" + f.path, true));
+            st.files.forEach(f => {
+                let rel = f.path.replace(/\//g, "\\");
+                let dst = dir + "\\" + rel;
+                let parent = dst.substring(0, dst.lastIndexOf("\\"));
+                fsoMkdirP(fso, parent);
+                fso.CopyFile(this.stageDir() + "\\" + rel, dst, true);
+            });
         } catch (e) { ErrLog.note("Guuji.apply", e); return { err: "copy failed: " + e.message }; }
         return { ok: true };
     }
