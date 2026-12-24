@@ -1,6 +1,6 @@
-const LIB_YEMK_FILES = ["common.ps1", "serve.ps1", "ftpd.ps1", "honeypot.ps1"];
+const LIB_YEMK_FILES = ["common.ps1", "serve.ps1", "ftpd.ps1"];
 const LibPin = { // i think this could be strong enough. i am not gonna do advanced time gap stuff, but i will definitely rework it when i'm finally gonna upload the skin
-    dir() { return stripSlash(F2kEnv.get("PREFIX")) + "\\lib\\yemk"; },
+    dir() { return stripSlash(F2kEnv.get("PREFIX")) + "\\share\\pkg\\servers"; },
     get() {
         try {
             let o = JSON.parse(window.GetProperty("Yemk.LibPin", "{}"));
