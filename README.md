@@ -120,8 +120,6 @@ See the companion repository, [project-guuji-components](https://github.com/betw
 
 - fixed pathing for updates
 
-* Initial release.
-
 ## Licence
 
 MIT Licence.
