@@ -15,7 +15,7 @@ A terminal-driven, customisable interface for foobar2000, built as a Spider Monk
 <img width="1536" height="812" alt="image" src="https://github.com/user-attachments/assets/e990a5cd-7253-4b0e-a00e-5660ab38622b" />
 
 
-**Version:** 1.0.0
+**Version:** 1.0.1
 
 This is a passion project done by someone who simply loves the Guuji, not a professional developer. Some comments are unfortunately unfiltered, which might serve as my markers. Expect rough edges, and please read the source before you run it.
 
