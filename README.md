@@ -35,7 +35,7 @@ Wine is not supported. The layout is responsive for JSplitter x64, tested at 136
 
 1. Install the requirements above.
 2. Add a script panel to your foobar2000 layout. You can add more later if you need them.
-3. Load `one-paste.js` as the panel's script. It is in the `Project Guuji` folder, or just copy from the GitHub repo's file and paste it in memory.
+3. Load `one-paste.js` as the panel's script (memory/disk, file in disk recommended for easier updates). It is in the `project-guuji` folder, or just copy the code from the GitHub repo's file.
 
 ## Safety
 
